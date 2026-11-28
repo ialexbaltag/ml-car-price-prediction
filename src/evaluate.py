@@ -9,9 +9,7 @@ from sklearn.metrics import (
 )
 
 
-# --------------------------------------------------
-# CONFIGURATION
-# --------------------------------------------------
+# configuration
 
 PREDICTIONS_PATH = Path(
     "data/processed/predictions.csv"
@@ -24,10 +22,8 @@ RESULTS_PATH = Path(
 TARGET_COLUMN = "actual_priceusd"
 
 
-# --------------------------------------------------
-# LOAD PREDICTIONS
-# --------------------------------------------------
 
+# load predictions
 def load_predictions():
 
     print("\nLoading predictions...")
@@ -39,10 +35,9 @@ def load_predictions():
     return df
 
 
-# --------------------------------------------------
-# CALCULATE METRICS
-# --------------------------------------------------
 
+
+# calculate the metrics
 def calculate_metrics(y_actual, y_predicted):
 
     # Mean Absolute Error
@@ -74,10 +69,8 @@ def calculate_metrics(y_actual, y_predicted):
     }
 
 
-# --------------------------------------------------
-# EVALUATE ALL MODELS
-# --------------------------------------------------
 
+# evaluate all the models
 def evaluate_models(df):
 
     print("\nEvaluating models...")
@@ -143,9 +136,8 @@ def evaluate_models(df):
     return results_df
 
 
-# --------------------------------------------------
-# RANK MODELS
-# --------------------------------------------------
+
+# models rank
 
 def rank_models(results_df):
 
@@ -168,10 +160,7 @@ def rank_models(results_df):
     return results_df
 
 
-# --------------------------------------------------
-# SAVE RESULTS
-# --------------------------------------------------
-
+# save the results
 def save_results(results_df):
 
     RESULTS_PATH.parent.mkdir(
@@ -187,26 +176,25 @@ def save_results(results_df):
     print(f"\nResults saved to: {RESULTS_PATH}")
 
 
-# --------------------------------------------------
-# MAIN
-# --------------------------------------------------
+
+# main
 
 def main():
 
     print("\nUSED CAR PRICE PREDICTION")
     print("=" * 60)
 
-    # 1. Load predictions
+    # Load predictions
     predictions_df = load_predictions()
 
-    # 2. Identify prediction columns
+    # Identify prediction columns
     prediction_columns = [
         column
         for column in predictions_df.columns
         if column.endswith("_prediction")
     ]
 
-    # 3. Validate required columns
+    # Validate required columns
     required_columns = [
         TARGET_COLUMN
     ] + prediction_columns
@@ -229,13 +217,13 @@ def main():
             "No prediction columns found."
         )
 
-    # 4. Convert values to numeric
+    # Convert values to numeric
     predictions_df[required_columns] = (
         predictions_df[required_columns]
         .apply(pd.to_numeric, errors="coerce")
     )
 
-    # 5. Remove invalid rows
+    # Remove invalid rows
     predictions_df = predictions_df.dropna(
         subset=required_columns
     )
@@ -246,22 +234,22 @@ def main():
             "No valid rows available for evaluation."
         )
 
-    # 6. Evaluate models
+    # Evaluate models
     results_df = evaluate_models(
         predictions_df
     )
 
-    # 7. Rank models
+    # Rank models
     results_df = rank_models(
         results_df
     )
 
-    # 8. Save results
+    # Save results
     save_results(
         results_df
     )
 
-    # 9. Display results
+    # Display results
     print("\n" + "=" * 60)
 
     print("MODEL EVALUATION RESULTS")

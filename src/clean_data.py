@@ -187,7 +187,6 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # script start
-
 def main() -> None:
     """Load raw data, clean it, and save the cleaned dataset."""
     print("Loading raw dataset...")

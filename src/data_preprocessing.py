@@ -24,13 +24,10 @@ Y_TEST_PATH = OUTPUT_DATA_DIR / "y_test.csv"
 
 PREPROCESSOR_PATH = MODEL_DIR / "preprocessor.joblib"
 
-
 # target variable
-
 TARGET_COLUMN = "priceusd"
 
 # numerical features
-
 NUMERICAL_FEATURES = [
     "car_age",
     "mileage_kilometers",
@@ -41,9 +38,7 @@ NUMERICAL_FEATURES = [
 ]
 
 
-
 # categorical features
-
 CATEGORICAL_FEATURES = [
     "brand_model",
     "condition",
@@ -58,9 +53,7 @@ def get_all_feature_columns()->list[str]:
     return NUMERICAL_FEATURES+CATEGORICAL_FEATURES
 
 
-
 # separate features and target
-
 def _separate_features_target(
     df: pd.DataFrame
 ) -> tuple[pd.DataFrame, pd.Series]:
@@ -74,7 +67,6 @@ def _separate_features_target(
 
 
 # numerical preprocessing pipeline
-
 def _create_numerical_pipeline() -> Pipeline:
 
     numerical_pipeline = Pipeline(
@@ -87,9 +79,7 @@ def _create_numerical_pipeline() -> Pipeline:
     return numerical_pipeline
 
 
-
 # categorical preprocessing pipeline
-
 def _create_categorical_pipeline() -> Pipeline:
 
     categorical_pipeline = Pipeline(
@@ -122,7 +112,6 @@ def _create_preprocessor() -> ColumnTransformer:
 
 
 # split dataset into train and test
-
 print("Splitting data into training and test sets...")
 def _split_dataset(X: pd.DataFrame,y: pd.Series):
 

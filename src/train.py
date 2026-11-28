@@ -15,34 +15,24 @@ from sklearn.ensemble import (
     GradientBoostingRegressor
 )
 
-# Importăm funcțiile din preprocessing.py
+# Import functions from preprocessing.py
 from src.data_preprocessing import (
     _separate_features_target,
     _create_preprocessor
 )
 
 
-# --------------------------------------------------
-# CONFIGURATION
-# --------------------------------------------------
+# configuration
 
 DATA_PATH = Path("data/cars_data_featured.csv")
-
 MODELS_DIR = Path("models")
-
 PROCESSED_DIR = Path("data/processed")
-
 TARGET_COLUMN = "priceusd"
-
 TEST_SIZE = 0.2
-
 RANDOM_STATE = 42
 
 
-# --------------------------------------------------
-# LOAD DATA
-# --------------------------------------------------
-
+# loadind data
 def load_data():
 
     print("\nLoading dataset...")
@@ -54,10 +44,8 @@ def load_data():
     return df
 
 
-# --------------------------------------------------
-# SPLIT DATA
-# --------------------------------------------------
 
+# split data
 def split_data(df):
 
     print("\nSeparating features and target...")
@@ -82,10 +70,8 @@ def split_data(df):
     return X_train, X_test, y_train, y_test
 
 
-# --------------------------------------------------
-# CREATE MODELS
-# --------------------------------------------------
 
+# create the models
 def create_models():
 
     models = {
@@ -114,13 +100,11 @@ def create_models():
     return models
 
 
-# --------------------------------------------------
-# TRAIN SINGLE MODEL
-# --------------------------------------------------
 
+# train a single model
 def train_model(model, X_train, y_train):
 
-    # Fiecare model primește propriul preprocessor.
+    # Every model takes own preprocessor.
 
     preprocessor = _create_preprocessor()
 
@@ -136,9 +120,7 @@ def train_model(model, X_train, y_train):
     return pipeline
 
 
-# --------------------------------------------------
-# SAVE MODEL
-# --------------------------------------------------
+# save model
 
 def save_model(model, model_name):
 
@@ -153,9 +135,9 @@ def save_model(model, model_name):
     print(f"Model saved: {model_path}")
 
 
-# --------------------------------------------------
-# TRAIN ALL MODELS
-# --------------------------------------------------
+
+# train all the models
+
 
 def train_all_models(X_train, y_train):
 
@@ -187,10 +169,8 @@ def train_all_models(X_train, y_train):
     return trained_models
 
 
-# --------------------------------------------------
-# GENERATE PREDICTIONS
-# --------------------------------------------------
 
+# generating predictions
 def generate_predictions(
     trained_models,
     X_test,
@@ -222,10 +202,8 @@ def generate_predictions(
     return predictions_df
 
 
-# --------------------------------------------------
-# SAVE PREDICTIONS
-# --------------------------------------------------
 
+# save the predictions
 def save_predictions(predictions_df):
 
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
@@ -240,35 +218,34 @@ def save_predictions(predictions_df):
     print(f"\nPredictions saved: {predictions_path}")
 
 
-# --------------------------------------------------
-# MAIN
-# --------------------------------------------------
+
+# main
 
 def main():
 
     print("\nUSED CAR PRICE PREDICTION")
     print("=" * 50)
 
-    # 1. Load dataset
+    # Load dataset
     df = load_data()
 
-    # 2. Split dataset
+    # Split dataset
     X_train, X_test, y_train, y_test = split_data(df)
 
-    # 3. Train four models
+    # Train four models
     trained_models = train_all_models(
         X_train,
         y_train
     )
 
-    # 4. Generate predictions
+    # Generate predictions
     predictions_df = generate_predictions(
         trained_models,
         X_test,
         y_test
     )
 
-    # 5. Save predictions for evaluation
+    # Save predictions for evaluation
     save_predictions(predictions_df)
 
     print("\n" + "=" * 50)

@@ -5,9 +5,7 @@ INPUT_DATA_PATH = "data/cars_data_cleaned.csv"
 FEATURES_DATA_PATH = "data/cars_data_featured.csv"
 
 
-
 # calculate car age
-
 def _create_car_age(df: pd.DataFrame) -> pd.DataFrame:
 
     df = df.copy()
