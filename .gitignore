@@ -1,0 +1,4 @@
+#Ignore all .joblib files
+*.joblib
+/models
+/data/processed
