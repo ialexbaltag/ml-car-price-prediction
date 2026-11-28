@@ -35,7 +35,7 @@ NUMERICAL_FEATURES = [
     "car_age",
     "mileage_kilometers",
     "mileage_per_year",
-    "engine_volume_liters",
+    # "engine_volume_liters",
     "is_newer_car",
     "is_high_mileage"
 ]
